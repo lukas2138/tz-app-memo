@@ -20,10 +20,9 @@ Ausnahme: rein interne Änderungen ohne sichtbare Auswirkung (Refactoring, Tests
   Datum/Uhrzeit, Text); die Nummer zählt wie in tz-app-schadenkonten hoch; fertiggestellte Memos sind unveränderlich; Daten bleiben lokal.
 - `src/pdfdaten.ts` ist gleichlautend mit tz-app-meldung; der Name der eingebetteten Datei (`tz-memo.json`) steht in `src/codec.ts`.
 
-## Schnittstelle zur App Lagekarte (`tz-app-lagekarte`, noch nicht vorhanden, Issue #2)
+## Schnittstelle zur App Lagekarte (`tz-app-lagekarte`, Issue #2)
 
-Nachgebildet nach der Übergabe tz-app-meldung → tz-app-einsatztagebuch. Bis die Lagekarte Memos annimmt, steht
-`LAGEKARTE_VORHANDEN` in `src/lagekarte.ts` auf `false`; beide Knöpfe zeigen dann nur einen Hinweis.
+Nachgebildet nach der Übergabe tz-app-meldung → tz-app-einsatztagebuch. Beide Seiten immer zusammen ändern.
 
 - Jede Memo-PDF enthält die eingebettete Datei `tz-memo.json`: `{ format: 'tz-memo', version: 1, exportiert, memos: [Memo] }`
   (`src/codec.ts`, Felder in `src/typen.ts`).
