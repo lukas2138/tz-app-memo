@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anleitung – Memo</title>
+  <meta name="theme-color" content="#003399">
+  <script>try{var t=localStorage.getItem('tz-thema');if(t==='hell'||t==='dunkel')document.documentElement.dataset.thema=t}catch(e){}</script>
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/style.css">
+  <script type="module" src="/src/thema.ts"></script>
+</head>
+<body class="anleitung-druck">
+  <!--
+    PFLEGEHINWEIS: Diese Anleitung beschreibt den aktuellen Stand der App.
+    Bei JEDER Änderung an Funktionen, Bedienung, Knöpfen, Texten, PDF-Ausgabe oder Weitergabe
+    ist diese Datei im selben Commit mit anzupassen (siehe CLAUDE.md).
+  -->
+  <header class="kopf">
+    <a class="knopf-start" href="./">←&nbsp;Zur App</a>
+    <a class="knopf-start nur-breit" href="https://lukas2138.github.io/tz-app-startseite/">Alle Apps</a>
+    <h1>Anleitung</h1>
+    <span style="margin-left:auto"></span>
+    <button class="knopf-start" id="btn-thema" type="button"><span class="thema-symbol" data-thema-symbol></span><span class="nur-breit">&nbsp;Darstellung: <span data-thema-text>Automatisch</span></span></button>
+    <button class="knopf-start" onclick="window.print()">⎙<span class="nur-breit">&nbsp;Drucken</span></button>
+  </header>
+
+  <main class="textseite anleitung">
+    <section class="karte">
+      <h2>Inhalt</h2>
+      <ol class="inhalt">
+        <li><a href="#ueberblick">Überblick</a></li>
+        <li><a href="#schreiben">Memo schreiben und fertigstellen</a></li>
+        <li><a href="#felder">Die Felder der Vorlage</a></li>
+        <li><a href="#pdf">PDF, Drucken und als Datei weiterschicken</a></li>
+        <li><a href="#weitergabe">Link und QR-Code</a></li>
+        <li><a href="#lagekarte">Übergabe an die Lagekarte</a></li>
+        <li><a href="#pruefsumme">Festschreiben und Prüfsumme</a></li>
+        <li><a href="#liste">Mehrere Memos, Sicherung, Löschen</a></li>
+        <li><a href="#darstellung">Darstellung hell/dunkel</a></li>
+        <li><a href="#wichtig">Wichtig zu wissen</a></li>
+      </ol>
+    </section>
+
+    <section class="karte" id="ueberblick">
+      <h2>1. Überblick</h2>
+      <p>Mit der App werden <strong>Memos</strong> geschrieben. Der Aufbau entspricht der Vorlage: oben links das gelbe Zeichen mit der
+        <em>Nummer im Kreis</em>, rechts daneben der Kasten <em>MEMO</em> mit <em>Betreff</em>, <em>Verfasser</em> und
+        <em>Datum/Uhrzeit</em>, darunter das Feld für den <em>Text</em>.</p>
+      <ul>
+        <li>Alle Daten bleiben <strong>lokal auf dem Gerät</strong> im Browser – kein Login, kein Server.</li>
+        <li>Die App funktioniert nach dem ersten Aufruf auch <strong>ohne Internet</strong> und lässt sich über das Browser-Menü
+          („Zum Startbildschirm hinzufügen“ bzw. „App installieren“) wie eine App installieren.</li>
+        <li>Ein Memo lässt sich als <strong>PDF</strong> weiterschicken und per <strong>Link</strong> oder <strong>QR-Code</strong> weitergeben.</li>
+        <li>Die <strong>Übergabe an die Lagekarte</strong> ist vorbereitet, aber noch nicht verfügbar (siehe <a href="#lagekarte">Abschnitt 6</a>).</li>
+      </ul>
+    </section>
+
+    <section class="karte" id="schreiben">
+      <h2>2. Memo schreiben und fertigstellen</h2>
+      <ol>
+        <li>Oben rechts <strong>„+ Neues Memo“</strong> tippen (beim ersten Start ist schon ein leeres Memo offen).
+          Es bekommt die nächste Nummer.</li>
+        <li><em>Betreff</em>, <em>Verfasser</em> und <em>Text</em> ausfüllen, bei Bedarf <em>Datum/Uhrzeit</em>. Alles wird beim
+          Tippen gespeichert.</li>
+        <li><strong>„✔ Fertigstellen“</strong> tippen und im Dialog mit <strong>„Fertigstellen“</strong> bestätigen.</li>
+      </ol>
+      <ul>
+        <li>Ist <em>Datum/Uhrzeit</em> leer, wird es beim Fertigstellen auf jetzt gesetzt. Grundlage ist die Uhr des Geräts.</li>
+        <li>Danach ist das Memo <strong>festgeschrieben</strong> (siehe <a href="#pruefsumme">Festschreiben</a>) und kann per
+          <a href="#weitergabe">Link oder QR-Code</a> weitergegeben werden. Die <a href="#pdf">PDF</a> gibt es auch schon vom Entwurf.</li>
+        <li>Pflichtangaben: Betreff, Verfasser und Text.</li>
+      </ul>
+    </section>
+
+    <section class="karte" id="felder">
+      <h2>3. Die Felder der Vorlage</h2>
+      <table class="vergleich">
+        <thead><tr><th>Feld</th><th>Inhalt</th></tr></thead>
+        <tbody>
+          <tr><td>Nr. (im Kreis)</td><td>zählt wie beim Schadenkonto hoch: höchste Nummer aller Memos auf diesem Gerät + 1, auch der eingelesenen.
+            Im Entwurf änderbar, höchstens 6 Zeichen. Jedes Gerät zählt für sich; hat ein
+            eingelesenes Memo dieselbe Nummer wie ein noch leerer Entwurf, bekommt der Entwurf die nächste.</td></tr>
+          <tr><td>Betreff</td><td>1. Zeile im Kasten „MEMO“; steht auch in der Liste</td></tr>
+          <tr><td>Verfasser</td><td>2. Zeile; wird für das nächste Memo vorgeschlagen</td></tr>
+          <tr><td>Datum/Uhrzeit</td><td>3. Zeile, als Datum-Zeit-Gruppe <code>TThhmmMMMJJ</code>, z. B. 16<strong>1534</strong>DEZ26 – Tag, Uhrzeit
+            (<code>hhmm</code>), Monat, Jahr</td></tr>
+          <tr><td>Text</td><td>Unter dem Feld steht, wie viele Zeilen eines Blattes belegt sind. Ein Blatt hat 14 Zeilen; längere Memos laufen auf
+            weiteren Blättern weiter.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="karte" id="pdf">
+      <h2>4. PDF, Drucken und als Datei weiterschicken</h2>
+      <ul>
+        <li><strong>„⤓ PDF“</strong> speichert das Memo als PDF im Format <strong>DIN A5 quer</strong>, aufgebaut wie die Vorlage.
+          <strong>„⎙ Drucken“</strong> öffnet dieselbe PDF zum Drucken.</li>
+        <li><strong>„↗ PDF teilen …“</strong> (auf Handys und Tablets) öffnet das Teilen-Menü des Geräts – z. B. Messenger, E-Mail,
+          AirDrop oder Nearby Share. Lehnt der Browser das ab, wird die PDF gespeichert.</li>
+        <li><strong>Die PDF enthält das Memo zusätzlich als Daten</strong> (eingebettete Datei <code>tz-memo.json</code>). Der Empfänger
+          kann sie deshalb in der App „Memo“ einlesen. Für jeden anderen ist sie ein normaler Ausdruck.</li>
+        <li>Nach dem Fertigstellen wird der freie Rest des Textfeldes <strong>grau ausgefüllt und mit einer Z-Linie entwertet</strong>
+          („Ende des Memos, Rest entwertet“), damit nichts nachgetragen werden kann. Unter dem Rahmen steht der Anfang der Prüfsumme.</li>
+        <li>Läuft ein Memo über mehrere Blätter, steht auf jedem der vollständige Kopf und unten „Blatt 1 von 2“.</li>
+        <li>Ein <strong>Entwurf</strong> wird ohne Entwertung gedruckt und unten als „ENTWURF – nicht fertiggestellt“ gekennzeichnet.
+          Für einen <strong>leeren Vordruck</strong> zum Ausfüllen von Hand alle Felder leeren, auch Nr. und Verfasser, und die PDF speichern.</li>
+        <li>Dateiname: <code>Memo_Nr12_161534DEZ26.pdf</code> (Nummer und Datum/Uhrzeit).</li>
+      </ul>
+    </section>
+
+    <section class="karte" id="weitergabe">
+      <h2>5. Link und QR-Code</h2>
+      <table class="vergleich">
+        <thead><tr><th>Weg</th><th>geeignet für</th></tr></thead>
+        <tbody>
+          <tr><td><strong>PDF</strong><br><small>„⤓ PDF“, „↗ PDF teilen …“</small></td>
+            <td>Messenger, E-Mail, AirDrop, USB-Stick; zugleich Ausdruck</td></tr>
+          <tr><td><strong>Link</strong><br><small>„▦ Link &amp; QR-Code“</small></td>
+            <td>schnell per Messenger oder E-Mail</td></tr>
+          <tr><td><strong>QR-Code</strong><br><small>„▦ Link &amp; QR-Code“</small></td>
+            <td>Gerät zu Gerät ohne Netz, oder ausgedruckt („QR-Codes als PDF“)</td></tr>
+        </tbody>
+      </table>
+      <p class="hinweis">Alle drei Wege enthalten das vollständige Memo. Link und QR-Code gibt es erst nach dem Fertigstellen.</p>
+      <h3>Senden</h3>
+      <ul>
+        <li>Im Dialog „Link &amp; QR-Code“: <strong>„Link kopieren“</strong>, <strong>„Link teilen …“</strong> (Teilen-Menü des
+          Handys), <strong>„QR-Code als PNG“</strong> (Bild des angezeigten Codes) und <strong>„QR-Codes als PDF“</strong>
+          (alle Codes zum Ausdrucken).</li>
+        <li>Lange Memos werden auf <strong>mehrere QR-Codes</strong> verteilt („Code 1 von 3“ – mit ‹ › blättern).
+          Alle Codes nacheinander einlesen.</li>
+        <li>Link und QR-Code verweisen auf <code>https://memo.tz-lehrte.de/</code>. Die Daten stehen hinter dem „#“ und werden
+          nicht an einen Server übertragen.</li>
+      </ul>
+      <h3>Empfangen</h3>
+      <ul>
+        <li><strong>Link:</strong> einfach öffnen – das Memo wird eingelesen.</li>
+        <li><strong>QR-Code:</strong> in der Liste (☰ auf dem Handy) <strong>„▦ QR-Code einlesen“</strong> →
+          <strong>„Kamera starten“</strong> oder <strong>„Foto/Bild wählen“</strong> (Foto oder Screenshot eines Codes), dann „Übernehmen“.</li>
+        <li><strong>PDF oder Sicherungsdatei:</strong> in der Liste <strong>„⤒ Memo einlesen (PDF/Datei)“</strong>.</li>
+        <li><strong>Handy als Scanner (PC ohne Kamera):</strong> Am PC „▦ QR-Code einlesen“ → <strong>„📱 Handy als Scanner“</strong>.
+          Den angezeigten Code mit der Kamera des Smartphones scannen; die App öffnet sich dort als <strong>„Scanner für PC“</strong>.
+          Jeder QR-Code, den das Handy dann liest, wird an den PC übertragen. Mit <strong>„Beenden“</strong> (Handy) bzw.
+          <strong>„Verbindung beenden“</strong> (PC) wird getrennt.
+          <br><small>Für den Verbindungsaufbau brauchen PC und Handy Internet; vermittelt wird über den öffentlichen Dienst PeerJS.
+          Die Inhalte gehen verschlüsselt von Gerät zu Gerät.</small></li>
+      </ul>
+      <h3>Was beim erneuten Einlesen passiert</h3>
+      <ul>
+        <li>Ist das Memo noch nicht auf dem Gerät, wird es angelegt.</li>
+        <li>Liegt es hier nur als Entwurf und kommt fertiggestellt zurück, wird die fertige Fassung übernommen.</li>
+        <li>Weicht ein fertiges Memo von der fertigen Fassung auf dem Gerät ab, wird es als eigenes Memo abgelegt.</li>
+      </ul>
+    </section>
+
+    <section class="karte" id="lagekarte">
+      <h2>6. Übergabe an die Lagekarte</h2>
+      <p><strong>Noch nicht verfügbar:</strong> Die App „Lagekarte“ gibt es noch nicht. <strong>„→ An Lagekarte übergeben“</strong> und
+        <strong>„⇆ Mit Lagekarte verbinden“</strong> sind deshalb gestrichelt umrandet und zeigen nur einen Hinweis. Bis dahin Memos als PDF sichern.
+        Sobald es die Lagekarte gibt, ist der Ablauf wie folgt vorgesehen.</p>
+      <h3>Auf demselben Gerät: „→ An Lagekarte übergeben“</h3>
+      <ul>
+        <li>Ist die Lagekarte <strong>bereits in einem Tab geöffnet</strong>, geht das Memo in diesen Tab.</li>
+        <li>Ist sie <strong>nicht geöffnet</strong>, öffnet sie sich in einem neuen Tab. Beim nächsten Mal wird dieser Tab wiederverwendet.</li>
+        <li>Übergeben werden nur fertiggestellte Memos.</li>
+      </ul>
+      <h3 id="anderes-geraet">Auf einem anderen Gerät: „⇆ Mit Lagekarte verbinden“</h3>
+      <p>Läuft die Lagekarte auf einem anderen PC, werden beide Apps einmal mit einem kurzen Code verbunden. Danach geht
+        das Memo mit „→ An Lagekarte übergeben“ direkt dorthin. Beide Geräte brauchen Internet; ohne Internet siehe <a href="#ohne-internet">unten</a>.</p>
+      <ol>
+        <li>In der Lagekarte auf dem anderen Gerät <strong>„⇆ Geräte verbinden“</strong> tippen (auf dem Handy unter ☰). Dort erscheint ein
+          Code mit 6 Zeichen, z. B. <code>K7M-4PX</code>. Er gilt 10 Minuten und für eine Verbindung.</li>
+        <li>Hier <strong>„⇆ Mit Lagekarte verbinden“</strong> tippen, den Code und einen Namen für dieses Gerät eingeben
+          (z. B. „PC Funk“) und <strong>„Verbinden“</strong> tippen.</li>
+        <li>In der Lagekarte <strong>„Zulassen“</strong> tippen. Der Knopf hier heißt dann <strong>„⇆ Lagekarte verbunden“</strong>.</li>
+        <li><strong>„→ An Lagekarte übergeben“</strong> legt das Memo jetzt in den <strong>Posteingang</strong> der anderen
+          Lagekarte. Die App meldet, wenn es dort angekommen ist.</li>
+      </ol>
+      <ul>
+        <li>Der Code ist nur einmal nötig. Danach verbindet sich die App von selbst wieder, auch nach dem Neuladen, solange die
+          Lagekarte auf dem anderen Gerät geöffnet ist.</li>
+        <li>Steht dort <strong>„⇆ Lagekarte nicht erreichbar“</strong>, wurde nichts übergeben. Über den Knopf öffnet sich ein Fenster mit dem
+          Grund, <strong>„Erneut versuchen“</strong>, <strong>„Auf diesem Gerät übergeben“</strong> (wie oben beschrieben) und
+          <strong>„Verbindung trennen“</strong>. <strong>„Schließen“</strong> ändert nichts an der Verbindung.</li>
+        <li>Jede TZ-App wird einzeln verbunden, auch wenn mehrere auf demselben Gerät laufen.</li>
+      </ul>
+      <p class="hinweis">Für den Verbindungsaufbau wird der öffentliche Dienst PeerJS verwendet. Die Inhalte gehen verschlüsselt von Gerät zu
+        Gerät, im selben WLAN in der Regel direkt, sonst über einen Relais-Server.</p>
+      <h3 id="ohne-internet">Kein Internet: „Ohne Internet koppeln“</h3>
+      <p>Sind beide Geräte im selben WLAN, geht es auch ohne Internet. Statt des kurzen Codes wird dann auf jedem Gerät einmal ein
+        QR-Code oder eine Datei des anderen eingelesen.</p>
+      <ol>
+        <li>Hier „⇆ Mit Lagekarte verbinden“ tippen, einen Namen für dieses Gerät eingeben und <strong>„Ohne Internet koppeln“</strong> tippen. Es
+          erscheint ein QR-Code; <strong>„⤓ Als Datei speichern“</strong> legt denselben Code als Datei ab, z. B. auf einen USB-Stick.
+          Die App ab jetzt geöffnet lassen.</li>
+        <li>In der Lagekarte „⇆ Geräte verbinden“ und „Ohne Internet koppeln“ tippen und den Code dort einlesen. Es zeigt eine
+          <strong>Antwort</strong>, ebenfalls als QR-Code und Datei.</li>
+        <li>Die Antwort hier bei Schritt 2 einlesen, innerhalb von 10 Minuten. Danach steht die Verbindung, und „→ An Lagekarte übergeben“ legt
+          das Memo in den Posteingang.</li>
+      </ol>
+      <p>Einlesen geht auf drei Wegen:</p>
+      <ul>
+        <li><strong>„📷 Kamera starten“</strong> und den QR-Code vor die Kamera halten (<strong>„■ Kamera stoppen“</strong> beendet sie). Ein
+          Smartphone am USB-Kabel geht auch, wenn der PC es als Kamera erkennt.</li>
+        <li><strong>„🗎 Datei oder Bild wählen“</strong>: die Kopplungsdatei, z. B. vom USB-Stick, oder ein Foto des QR-Codes.</li>
+        <li><strong>Handscanner</strong> für QR-Codes: in das Feld tippen und scannen.</li>
+      </ul>
+      <ul>
+        <li>Die Verbindung gilt, bis eine der beiden Apps neu geladen oder geschlossen wird. Danach neu koppeln. Der Browser fragt deshalb
+          vor dem Neuladen nach.</li>
+        <li>Das WLAN muss Verbindungen zwischen Geräten erlauben; Gastnetze sperren sie oft.</li>
+        <li>Beide Apps müssen vorher einmal mit Internet geöffnet worden sein, damit sie ohne Internet starten.</li>
+        <li><strong>„Neu beginnen“</strong> erzeugt einen neuen Code; der alte gilt dann nicht mehr.</li>
+      </ul>
+    </section>
+
+    <section class="karte" id="pruefsumme">
+      <h2>7. Festschreiben und Prüfsumme</h2>
+      <ul>
+        <li>Mit „Fertigstellen“ wird das Memo <strong>festgeschrieben</strong>: Kein Feld lässt sich danach noch ändern.
+          Für eine Änderung ein neues Memo schreiben.</li>
+        <li>Über alle Felder wird eine <strong>Prüfsumme (SHA-256)</strong> gebildet. Oben steht
+          <strong>„✓ Prüfsumme in Ordnung“</strong>; wurden gespeicherte oder weitergegebene Daten verändert, erscheint
+          <strong>„⚠ Inhalt verändert“</strong>.</li>
+        <li>Oben steht der <strong>Stand</strong>: Entwurf oder Fertig.</li>
+      </ul>
+    </section>
+
+    <section class="karte" id="liste">
+      <h2>8. Mehrere Memos, Sicherung, Löschen</h2>
+      <ul>
+        <li>Links (auf dem Handy über <strong>☰</strong>) stehen alle Memos auf dem Gerät, das zuletzt bearbeitete oben;
+          antippen zum Öffnen. Entwürfe haben ein blasses Zeichen. Memos von anderen Geräten sind oben mit „Eingelesen“ gekennzeichnet.</li>
+        <li><strong>„⤓ Alle als Datei sichern“</strong> speichert alle Memos in einer Datei; einlesen über
+          „⤒ Memo einlesen (PDF/Datei)“.</li>
+        <li><strong>„Vom Gerät löschen“</strong> entfernt das geöffnete Memo von diesem Gerät (nach Rückfrage; dort kann mit
+          <strong>„PDF sichern“</strong> vorher noch die PDF gespeichert werden). Weitergegebene Fassungen bleiben erhalten.
+          War es das Memo mit der höchsten Nummer, wird diese Nummer wieder vergeben.</li>
+        <li><strong>„← Alle Apps“</strong> führt zur Übersicht der TZ-Apps, <strong>„Anleitung“</strong> (auf dem Handy „?“)
+          zu dieser Seite.</li>
+      </ul>
+    </section>
+
+    <section class="karte" id="darstellung">
+      <h2>9. Darstellung hell/dunkel</h2>
+      <p>Oben im Kopf schaltet der Knopf <strong>„Darstellung: Automatisch“</strong> (auf dem Handy nur das Symbol) bei jedem
+        Tippen weiter: <strong>Automatisch → Hell → Dunkel</strong> → Automatisch …</p>
+      <ul>
+        <li><strong>Automatisch</strong> (Standard) übernimmt die Systemeinstellung des Geräts bzw. Browsers.</li>
+        <li>Die Wahl bleibt auf dem Gerät gespeichert und gilt auch für Anleitung und Impressum.</li>
+        <li>PDF und Ausdruck sehen immer gleich aus: schwarz auf weiß mit gelbem Zeichen.</li>
+      </ul>
+    </section>
+
+    <section class="karte" id="wichtig">
+      <h2>10. Wichtig zu wissen</h2>
+      <ul>
+        <li>Die Daten liegen <strong>nur im Browser dieses Geräts</strong>. Werden die Browserdaten gelöscht oder wird im
+          privaten Modus gearbeitet, sind sie weg. Deshalb wichtige Memos als PDF sichern.</li>
+        <li>Datum und Uhrzeit kommen von der Uhr des Geräts – sie sollte richtig gehen.</li>
+        <li>In der PDF stehen nur Zeichen, die die Standardschrift kennt; z. B. Emojis werden durch „?“ ersetzt. Ein sehr langer Betreff wird
+          dort verkleinert und notfalls gekürzt.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="fuss">
+    <a href="./">Memo</a> ·
+    <a href="https://github.com/lukas2138/tz-app-memo" target="_blank" rel="noopener">Quellcode</a> ·
+    <a href="impressum.html">Impressum</a>
+  </footer>
+</body>
+</html>
