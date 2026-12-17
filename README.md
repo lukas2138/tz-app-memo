@@ -18,9 +18,8 @@ Die ausführliche Bedienungsanleitung steht in der App unter **„Anleitung“**
   Folgeblättern weiter. Die PDF enthält das Memo als eingebettete Datei `tz-memo.json` und lässt sich wieder einlesen.
 - **Weitergabe**: PDF teilen (Teilen-Menü), Link, QR-Code (mehrteilig bei langen Memos), QR-Codes als PDF,
   Handy als QR-Scanner für den PC.
-- **Übergabe an die Lagekarte** (`tz-app-lagekarte`): vorbereitet, aber **noch nicht verfügbar**, weil es die App noch nicht gibt
-  (Issue #2). Vorgesehen wie bei `tz-app-meldung` → Einsatztagebuch: auf demselben Gerät, auf einem anderen Gerät mit kurzem Code
-  und ohne Internet per QR-Code, Datei oder Handscanner.
+- **Übergabe an die Lagekarte** (`tz-app-lagekarte`): auf demselben Gerät, auf einem anderen Gerät mit kurzem Code und ohne Internet per QR-Code, Datei
+  oder Handscanner.
 - Helles/dunkles Layout, offline-fähig (PWA), Sicherung aller Memos als Datei.
 
 ## Aufbau
@@ -39,7 +38,7 @@ In den Repository-Einstellungen muss unter *Settings → Pages → Source* „Gi
 | `src/pdf.ts` | PDF nach Vorlage (A5 quer) mit pdf-lib |
 | `src/pdfdaten.ts` | Daten in der PDF einbetten/auslesen (gleichlautend mit tz-app-meldung) |
 | `src/codec.ts` | Link/QR-Kodierung, Memodatei |
-| `src/lagekarte.ts` | Übergabe an die Lagekarte (postMessage), Schalter `LAGEKARTE_VORHANDEN` |
+| `src/lagekarte.ts` | Übergabe an die Lagekarte (postMessage) |
 | `src/kopplung.ts`, `src/geraete.ts` | Verbindung zur Lagekarte auf einem anderen Gerät (PeerJS/WebRTC) |
 | `src/offline.ts`, `src/codeaustausch.ts` | Kopplung ohne Internet: Code bauen/lesen, anzeigen und einlesen |
 | `src/fernscanner.ts` | Handy als QR-Scanner für den PC (PeerJS/WebRTC) |
@@ -55,7 +54,7 @@ npm test           # Tests
 npm run build      # Typprüfung + Tests + Build nach dist/
 ```
 
-Für einen lokalen Test der Übergabe: `VITE_LAGEKARTE_ADRESSE=http://localhost:5174/ npm run dev` (gibt die Übergabe frei).
+Für einen lokalen Test der Übergabe: `VITE_LAGEKARTE_ADRESSE=http://localhost:5174/ npm run dev`.
 
 ## Lizenzen
 

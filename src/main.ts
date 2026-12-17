@@ -1,7 +1,7 @@
 import './style.css';
 import { PDF_DATEN_MEMO, TeileSammler, dateiInhalt, dateiLesen, linkFuer, lesen, qrInhalte, type Teil } from './codec';
 import { lagekarteGeraet } from './geraete';
-import { LAGEKARTE_ADRESSE, LAGEKARTE_FENSTER, LAGEKARTE_VORHANDEN, LagekarteBruecke, NOCH_NICHT, anLagekarteUebergeben } from './lagekarte';
+import { LAGEKARTE_ADRESSE, LAGEKARTE_FENSTER, LagekarteBruecke, anLagekarteUebergeben } from './lagekarte';
 import { empfangen, scannerAdresse, scannerKennungAusAdresse, verbinden, type Empfaenger, type Sender } from './fernscanner';
 import { STAND_TEXT, bezeichnung, fehlendeAngaben, fertigstellen, festgeschrieben, naechsteNr, pruefen, stand, zusammenfuehren } from './memo';
 import { ZEILEN_JE_BLATT, blaetterAufteilen, dateiName, inhaltZeilen, pdfErzeugen } from './pdf';
@@ -522,17 +522,12 @@ const bruecke = new LagekarteBruecke(() => karteKnopfZeigen());
 
 function karteKnopfZeigen(): void {
   const tab = bruecke.tabs[0];
-  btnKarte.classList.toggle('wartet', !LAGEKARTE_VORHANDEN);
-  $('btn-verbinden').classList.toggle('wartet', !LAGEKARTE_VORHANDEN);
-  btnKarte.disabled = LAGEKARTE_VORHANDEN && !festgeschrieben(aktiv);
-  btnKarte.title = !LAGEKARTE_VORHANDEN
-    ? NOCH_NICHT
-    : !festgeschrieben(aktiv)
-      ? 'Erst nach dem Fertigstellen möglich'
-      : tab
-        ? `Die Lagekarte ist bereits geöffnet${tab.einsatz ? ` („${tab.einsatz}“)` : ''} – das Memo geht in diesen Tab.`
-        : 'Öffnet die Lagekarte in einem neuen Tab.';
-  if (!LAGEKARTE_VORHANDEN) $('btn-verbinden').title = NOCH_NICHT;
+  btnKarte.disabled = !festgeschrieben(aktiv);
+  btnKarte.title = !festgeschrieben(aktiv)
+    ? 'Erst nach dem Fertigstellen möglich'
+    : tab
+      ? `Die Lagekarte ist bereits geöffnet${tab.einsatz ? ` („${tab.einsatz}“)` : ''} – das Memo geht in diesen Tab.`
+      : 'Öffnet die Lagekarte in einem neuen Tab.';
 }
 
 function karteNeuerTab(m: Memo): void {
@@ -552,10 +547,6 @@ function karteNeuerTab(m: Memo): void {
 }
 
 function karteUebergeben(aufDiesemGeraet = false): void {
-  if (!LAGEKARTE_VORHANDEN) {
-    melden(NOCH_NICHT, 8000);
-    return;
-  }
   if (!festgeschrieben(aktiv)) {
     fehler(new Error(ERST_FERTIG));
     return;

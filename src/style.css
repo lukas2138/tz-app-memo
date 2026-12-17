@@ -300,8 +300,6 @@ textarea.inhalt {
 }
 textarea.inhalt:focus { outline: 2px solid var(--link); outline-offset: -1px; }
 #blaetter { margin: .4rem 0 0; }
-/* Übergabe an die Lagekarte, solange es die App noch nicht gibt */
-.knopf.wartet { color: var(--grau); border-style: dashed; }
 @media (max-width: 560px) {
   .memo-kopf { flex-direction: column; gap: .7rem; }
   .memo-zeilen { width: 100%; }
