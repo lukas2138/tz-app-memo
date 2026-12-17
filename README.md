@@ -54,7 +54,7 @@ npm test           # Tests
 npm run build      # Typprüfung + Tests + Build nach dist/
 ```
 
-Für einen lokalen Test der Übergabe: `VITE_LAGEKARTE_ADRESSE=http://localhost:5174/ npm run dev` (gibt die Übergabe frei).
+Für einen lokalen Test der Übergabe: `VITE_LAGEKARTE_ADRESSE=http://localhost:5174/ npm run dev`.
 
 ## Lizenzen
 
